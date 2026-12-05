@@ -18,7 +18,7 @@
      可选主题：bamboo(竹青,默认) tech-blue(科技蓝) warm-orange(暖橙)
      forest(森林绿) elegant-purple(典雅紫) china-red(中国红)
      ink-dark(墨黑) sunset(日落橘) teal(青蓝) rose(玫红)
-  5. 正文字号17px、行高1.9，手机阅读舒适；
+  5. 正文字号17px、行高1.9、左右留白20px是排版基准，须以实际手机渲染核验阅读舒适度；
   6. 【纸质背景】正文容器为暖米色 #faf7f0（不随主题变），正文用柔灰
      #3a3a3a 而非纯黑，降低对比度，长读不刺眼；组件卡片用纯白 #ffffff
      浮在暖米底上形成层次。换主题只换强调色，不换纸色。
@@ -48,10 +48,21 @@
      18. 分隔符（圆点三色/短线两种）
      19. 作者署名区
   7. 蓝/绿/橙/红/紫五色为功能标签色，不随主题变化。
-  8. 图片间距已收紧（margin 18px），每800–1800字一张图，保持视觉密度。
+  8. 图片间距已收紧（margin 18px），每250–400字一张图，保持视觉密度。
   9. 【重要】正文禁止整段纯黑字：每段至少用一处内联色彩（彩色加粗/
      多色荧光笔/数字强调/段首引导词/核心句强调/情绪词着色），让读者
      每隔一两行就能看到一个"颜色落点"，避免密密麻麻黑字的阅读疲劳。
+  10. 【手机优先硬门槛】内容和组件单列优先；至少在360/390/414/430px完整渲染并逐屏审查，
+      覆盖开头、中间、结尾及复杂组件，记录实际环境、视口、问题、修复后复查结果。
+      标题自然换行，卡片/多列表格不挤压，长数字/英文/URL不撑破；图片完整加载，
+      图内信息手机可读，图注对比和留白正常。不靠缩小文字、裁切关键信息或整页横滑装下。
+      窄屏读不清的多列内容改用已有纵向组件或分块，仍只用微信兼容的内联样式。
+      无浏览器工具/依赖时写“移动端实际渲染待人工验证”，不以静态检查冒充通过；
+      公众号粘贴后另查手机预览，无法访问后台则写“公众号粘贴后效果待核验”。
+  11. 标题下默认只留作者，不显示发布日期、时间或字数；正文必要事件时间和内部研究时间保留。
+      内容用可靠事实/具体例子支撑判断，解释原因、机制、利益与约束、后果、边界与反例；
+      前几屏提出值得继续读的真实问题，章节递进、每段增加有效信息、结尾兑现开头，
+      不虚构亲历、不夸张标题、不硬塞数字/场景或凑字数。纯技能维护不等于文章已验收。
   ===================================================================
 -->
 <section style="max-width:677px;margin:0 auto;padding:28px 20px 48px;background:#faf7f0;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#3a3a3a;font-size:17px;line-height:1.9;letter-spacing:0.3px;">
@@ -63,9 +74,9 @@
       <span style="display:inline-block;width:36px;height:4px;background:#2d5f4f;border-radius:2px;"></span>
       <span style="display:inline-block;width:8px;height:4px;background:#c9b879;border-radius:2px;margin-left:4px;"></span>
     </p>
-    <h1 style="margin:0 0 14px;font-size:26px;line-height:1.45;font-weight:800;color:#1a1a1a;letter-spacing:0.5px;">在这里写文章主标题，可两行以内</h1>
+    <h1 style="margin:0 0 14px;font-size:26px;line-height:1.45;font-weight:800;color:#1a1a1a;letter-spacing:0.5px;">在这里写文章主标题，可自然换行</h1>
     <p style="margin:0 0 16px;font-size:14px;color:#9a9a9a;line-height:1.6;">
-      竹心一言<span style="margin:0 8px;color:#ddd;">|</span><span>2026年X月X日</span>
+      竹心一言
     </p>
     <p style="margin:0;padding:14px 18px;background:#ffffff;border-radius:10px;font-size:15px;color:#6a6a6a;line-height:1.8;border-left:4px solid #c9b879;">导语写作者自己的判断或感受，交代这篇要回答的问题；不要复述素材标题，不要写"两条短视频"这类转述框架。</p>
   </section>
@@ -200,6 +211,7 @@
 
   <!-- ============================================================ -->
   <!-- 组件10：三列多彩数据卡片（蓝/绿/橙，用 table 保证微信兼容）     -->
+  <!-- 手机逐屏审查若标签/数字挤压或读不清，改用下方单数据大卡逐项呈现，不缩字硬塞。 -->
   <!-- ============================================================ -->
   <table style="width:100%;border-collapse:separate;border-spacing:8px;margin:24px -8px;">
     <tr>
@@ -255,6 +267,7 @@
 
   <!-- ============================================================ -->
   <!-- 组件13：双列对比卡（左右不同色，适合"以前vs现在""正方vs反方"） -->
+  <!-- 手机窄屏读不清时改用已有彩色标签段落或要点列表分块，保留对比关系，不强行双列。 -->
   <!-- ============================================================ -->
   <table style="width:100%;border-collapse:separate;border-spacing:8px;margin:24px -8px;">
     <tr>
@@ -326,7 +339,7 @@
     <p style="margin:8px 0 0;font-size:13px;color:#a8a8a8;line-height:1.6;text-align:center;">图注：图注是正文的延伸，不是"图为某某"的说明</p>
   </section>
 
-  <p style="margin:0 0 20px;">配图之后继续正文。每800–1800字一张图，节奏靠"故事—分析—故事"交替。</p>
+  <p style="margin:0 0 20px;">配图之后继续正文。每250–400字一张图，节奏靠"故事—分析—故事"交替。</p>
 
   <!-- ========== 组件17b：配图（色条图注样式，杂志感更强） ========== -->
   <section style="margin:18px 0;">
