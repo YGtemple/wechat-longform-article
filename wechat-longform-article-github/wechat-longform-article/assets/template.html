@@ -1,28 +1,48 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>文章标题</title>
-</head>
-<body style="margin:0;padding:0;background:#eceae4;">
 <!--
-  微信公众号长文模板 · 竹心一言（暖纸多彩版）
+  单HTML复制交付流程（先图片，再生成HTML，最后微信实测）
   ===================================================================
-  规则：
-  1. 全部样式内联，禁止 <style>/class/id/JS/外链CSS/position/浮动；
-  2. 复制 <body> 内从「正文容器」开始到文末的全部内容，粘贴到公众号后台；
-  3. 图片 src 必须是公网可访问 URL；网络搜图发布前在公众号后台重新上传；
-  4. 默认主色为竹青 #2d5f4f。换主题色不要手动改，运行：
+  1. 默认只交付一个HTML。先取得已授权上传或目标编辑器转存后的微信官方正文图片URL；
+     URL须无Cookie、token或签名有效期依赖，不含密钥或access_token，不用临时素材下载URL。
+     下载最终URL的真实图片字节并完整解码，确认宽高尺寸>1、画面对应，才可再生成最终HTML。
+     微信官方http/https依据实测可用性选择；不能只看域名、状态码、扩展名或缓存缩略图。
+  2. 最终每个图片src均须完成上述核验；禁止Base64/data:/file:/blob:/相对路径、临时图床、
+     未经验证热链以及依赖Cookie/token/签名短链的URL。模板中的example.com仅为占位，
+     成文时须先换成已验证官方URL；无贴合图片就删除该占位组件，不把占位URL当成品交付。
+     仅本地data图片预览不代表微信保存成功，不能由“本地自包含”推出可持久发布。
+  3. 生成后直接打开最终文件，使用浏览器原生Ctrl+A、Ctrl+C全选复制全文；
+     HTML只保留文章内容与内联样式，无工具栏、复制按钮、脚本或附加可选中说明。
+  4. 必须用最终文件完成：原生Ctrl+A/Ctrl+C → 目标微信正文粘贴 → 保存草稿 → 关闭重开，
+     再在桌面与实体手机逐图核对数量、图像、顺序，并核对文本与排版，才算微信验收通过。
+     静态检查、通用contenteditable或本地预览通过不代表微信粘贴、保存和重开通过。
+  5. 缺少授权时在交付回复中提前明确缺口，不承诺“可直接发布”；无法取得合格图片URL时
+     不将不合格src写入最终HTML。不把“用户发布前逐图重新上传/替换”作为默认流程。
+     未完成真实微信全流程时如实标明待核验；纯模板维护不构成文章的微信验收。
+  ===================================================================
+  微信公众号长文模板 · 竹心一言（暖纸多彩版）
+  使用规则：
+  1. 全部样式内联，禁止 <style>/class/id/JS/外链CSS/position/浮动。
+  2. 默认正文2000–30000字，按内容需要选长短，不设中间目标，不为字数凑材料。
+  3. 真实图优先，AI图可为0，仅必要时使用；图片与组件数量不设硬性配额。
+     有相关图时，250–400字可作节奏参考，不是插图门槛；不按章、按段或按组件种类强塞。
+  4. 每图在内部记录明确的正文插入锚点（相邻原句）、相邻论点与画面可见证据；
+     插图必须解释或支持紧邻正文，图文不贴合就换图或删除。
+     GitHub阅读不是截图清单，不为凑图插入与论点无关的作者项目截图。
+  5. 图注只写画面内容及它对紧邻正文的具体意义，不写工具标签或通用免责声明：
+     不出现AICost、GPT-image-2、AI生成、“某模型/平台生成”、“示意图仅供参考”、
+     “不代表真人实验或使用效果”等，也不在改写后追加同类免责声明；不能伪装真人现场。
+  6. 来源、生成参数、哈希、授权、最终URL与实测结果仅内部留档；
+     许可要求公开署名时独立保留最小必要署名，不混入内容图注；若不兼容则优先换图。
+  7. 默认主色为竹青 #2d5f4f。换主题色不要手动改，运行：
        python3 scripts/apply_theme.py article.html <主题名>
      可选主题：bamboo(竹青,默认) tech-blue(科技蓝) warm-orange(暖橙)
      forest(森林绿) elegant-purple(典雅紫) china-red(中国红)
      ink-dark(墨黑) sunset(日落橘) teal(青蓝) rose(玫红)
-  5. 正文字号17px、行高1.9、左右留白20px是排版基准，须以实际手机渲染核验阅读舒适度；
-  6. 【纸质背景】正文容器为暖米色 #faf7f0（不随主题变），正文用柔灰
+  8. 正文字号17px、行高1.9、左右留白20px是排版基准，须以实际手机渲染核验阅读舒适度。
+  9. 【纸质背景】正文容器为暖米色 #faf7f0（不随主题变），正文用柔灰
      #3a3a3a 而非纯黑，降低对比度，长读不刺眼；组件卡片用纯白 #ffffff
      浮在暖米底上形成层次。换主题只换强调色，不换纸色。
-  6. 组件清单（22类）：
+  10. 组件清单（示例库，按文章内容选用，无需每篇全用）：
      ── 结构类 ──
      1. 标题区（含装饰色条+导语）
      2. 章节卡片标题（浅底+左色条+可选胶囊）
@@ -30,7 +50,7 @@
      4. 小节标题（小色块+文字）
      ── 正文与内联色彩 ──
      5. 正文段落（6种内联色彩手法，见下方详解）
-     6. 彩色标签段落（蓝定义/绿解析/橙影响/红警示/紫延伸）
+     6. 彩色标签段落（蓝=冷静/背景、绿=增长/积极、橙=转折/注意、红=风险/反方、紫=延伸；标签词根据内容自定义）
      7. 金句/引用卡片（米色底+金色边）
      8. 对话气泡（圆角+署名）
      9. 人物卡片 / Q&A问答块 / 红绿对比行 / 浅色旁注
@@ -47,24 +67,32 @@
      17. 配图（标准/色条图注两种）
      18. 分隔符（圆点三色/短线两种）
      19. 作者署名区
-  7. 蓝/绿/橙/红/紫五色为功能标签色，不随主题变化。
-  8. 图片间距已收紧（margin 18px），每250–400字一张图，保持视觉密度。
-  9. 【重要】正文禁止整段纯黑字：每段至少用一处内联色彩（彩色加粗/
-     多色荧光笔/数字强调/段首引导词/核心句强调/情绪词着色），让读者
-     每隔一两行就能看到一个"颜色落点"，避免密密麻麻黑字的阅读疲劳。
-  10. 【手机优先硬门槛】内容和组件单列优先；至少在360/390/414/430px完整渲染并逐屏审查，
+  11. 蓝/绿/橙/红/紫五色为功能标签色，不随主题变化。
+  12. 图片间距已收紧（margin 18px）；按论述需要安排图片和组件，保留必要纯文字段落。
+  13. 【重要】正文禁止整段纯黑字：每段至少用一处内联色彩（彩色加粗/
+      多色荧光笔/数字强调/段首引导词/核心句强调/情绪词着色），让读者
+      每隔一两行就能看到一个"颜色落点"，避免密密麻麻黑字的阅读疲劳。
+      主题色加粗、多色荧光笔、数字强调、段首引导词、核心句强调五种手法按语义轮换；情绪词着色可配合使用。
+  14. 【手机优先硬门槛】内容和组件单列优先；至少在360/390/414/430px完整渲染并逐屏审查，
       覆盖开头、中间、结尾及复杂组件，记录实际环境、视口、问题、修复后复查结果。
       标题自然换行，卡片/多列表格不挤压，长数字/英文/URL不撑破；图片完整加载，
       图内信息手机可读，图注对比和留白正常。不靠缩小文字、裁切关键信息或整页横滑装下。
       窄屏读不清的多列内容改用已有纵向组件或分块，仍只用微信兼容的内联样式。
       无浏览器工具/依赖时写“移动端实际渲染待人工验证”，不以静态检查冒充通过；
-      公众号粘贴后另查手机预览，无法访问后台则写“公众号粘贴后效果待核验”。
-  11. 标题下默认只留作者，不显示发布日期、时间或字数；正文必要事件时间和内部研究时间保留。
+      公众号粘贴保存后的桌面与实体手机逐图验收按上方流程执行，未完成须如实注明。
+  15. 标题下默认只留作者，不显示发布日期、时间或字数；正文必要事件时间和内部研究时间保留。
       内容用可靠事实/具体例子支撑判断，解释原因、机制、利益与约束、后果、边界与反例；
       前几屏提出值得继续读的真实问题，章节递进、每段增加有效信息、结尾兑现开头，
       不虚构亲历、不夸张标题、不硬塞数字/场景或凑字数。纯技能维护不等于文章已验收。
   ===================================================================
 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文章标题</title>
+</head>
+<body style="margin:0;padding:0;background:#eceae4;">
 <section style="max-width:677px;margin:0 auto;padding:28px 20px 48px;background:#faf7f0;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#3a3a3a;font-size:17px;line-height:1.9;letter-spacing:0.3px;">
 
   <!-- ========== 标题区 ========== -->
@@ -78,18 +106,19 @@
     <p style="margin:0 0 16px;font-size:14px;color:#9a9a9a;line-height:1.6;">
       竹心一言
     </p>
-    <p style="margin:0;padding:14px 18px;background:#ffffff;border-radius:10px;font-size:15px;color:#6a6a6a;line-height:1.8;border-left:4px solid #c9b879;">导语写作者自己的判断或感受，交代这篇要回答的问题；不要复述素材标题，不要写"两条短视频"这类转述框架。</p>
+    <p style="margin:0;padding:14px 18px;background:#ffffff;border-radius:10px;font-size:15px;color:#6a6a6a;line-height:1.8;border-left:4px solid #c9b879;">【导语待填】写有材料支撑的判断与问题；第一人称经历须有真实记录，不把假设写成亲历。</p>
   </section>
 
   <!-- ========== 封面图 ========== -->
-  <!-- 制作要求：自然、可信、贴题，适度吸引，避免明显AI质感或夸张营销效果；除HTML外单独交付封面图片文件，不计入正文配图数量。 -->
+  <!-- 制作要求：自然、可信、贴题，适度吸引，避免明显AI质感或夸张营销效果；封面同样须先取得并核验官方正文图片URL。默认仅交付一个最终HTML，仅在用户明确要求时另交封面图片文件。 -->
+  <!-- 内部配图记录：插入锚点=开篇正文前；相邻论点=【开篇问题待填】；画面可见证据=【主体与细节待核验】；不贴合则换图或删除。 -->
   <section style="margin:0 0 22px;">
     <img src="https://example.com/cover.jpg" alt="封面图" style="width:100%;display:block;border-radius:12px;" />
-    <p style="margin:8px 0 0;font-size:13px;color:#a8a8a8;line-height:1.6;text-align:center;">封面图注：一句话补充信息或表达态度</p>
+    <p style="margin:8px 0 0;font-size:13px;color:#a8a8a8;line-height:1.6;text-align:center;">【待填：画面主体与可见细节，以及它和开篇问题的关系】</p>
   </section>
 
   <!-- ========== 开篇正文 ========== -->
-  <p style="margin:0 0 20px;">开篇第一段从一个具体场景、人物或反差事实切入。不要用"随着……的发展"开头。三段之内让读者知道这件事和他有关，值得花很长时间读下去。</p>
+  <p style="margin:0 0 20px;">【开篇待填】从可核验的事实或问题切入；人物与场景须有真实材料。若使用假设，须明确标为假设，不写成作者亲历。</p>
 
   <!-- ============================================================ -->
   <!-- 组件2：章节卡片标题（浅底+左色条+可选胶囊）                    -->
@@ -97,12 +126,12 @@
   <section style="margin:32px 0 20px;padding:20px 22px;background:#eef4f1;border-radius:12px;border-left:6px solid #2d5f4f;">
     <h2 style="margin:0;font-size:21px;line-height:1.5;font-weight:800;color:#1a1a1a;">一、章节标题写在这里</h2>
     <!-- 可选胶囊标签：不需要就删掉下面这行 -->
-    <p style="margin:10px 0 0;"><span style="display:inline-block;padding:4px 16px;background:#2d5f4f;color:#ffffff;font-size:13px;font-weight:500;border-radius:20px;letter-spacing:1px;">1956年</span></p>
+    <p style="margin:10px 0 0;"><span style="display:inline-block;padding:4px 16px;background:#2d5f4f;color:#ffffff;font-size:13px;font-weight:500;border-radius:20px;letter-spacing:1px;">时间待填</span></p>
   </section>
 
   <!-- ============================================================ -->
   <!-- 组件5：正文段落（内联色彩手法全展示）                          -->
-  <!-- 每段都要有至少一处色彩变化，禁止整段纯黑字。以下手法可组合使用。-->
+  <!-- 每段都要有至少一处色彩变化，禁止整段纯黑字。以下手法按语义轮换，可组合使用；五种荧光笔语义沿用下方黄/粉/蓝/绿/橙的对应关系。-->
   <!-- ============================================================ -->
 
   <!-- 手法①：主题色加粗（标关键词）+ 主题色荧光笔 -->
@@ -112,7 +141,7 @@
   <p style="margin:0 0 20px;">不同语义用不同颜色的荧光笔：<span style="background:#fef9c3;padding:0 4px;border-radius:3px;">黄色标核心观点</span>，<span style="background:#fce7f3;padding:0 4px;border-radius:3px;">粉色标反常识细节</span>，<span style="background:#dbeafe;padding:0 4px;border-radius:3px;">蓝色标数据和数字</span>，<span style="background:#d1fae5;padding:0 4px;border-radius:3px;">绿色标积极信号</span>，<span style="background:#fed7aa;padding:0 4px;border-radius:3px;">橙色标转折和注意</span>。</p>
 
   <!-- 手法③：关键数字彩色大号强调（红=警示/下降 绿=增长 主题色=重要） -->
-  <p style="margin:0 0 20px;">正文中出现关键数字时，用彩色大号字砸出来：一杯咖啡卖到<span style="color:#d4564b;font-weight:800;font-size:19px;">38块</span>，比去年贵了<span style="color:#d4564b;font-weight:800;font-size:19px;">11块</span>；而用户规模涨到了<span style="color:#3a9d6d;font-weight:800;font-size:19px;">3.2亿</span>，同比<span style="color:#3a9d6d;font-weight:800;font-size:19px;">+67%</span>。</p>
+  <p style="margin:0 0 20px;">数字强调示意：核验来源、时间与口径后，价格填<span style="color:#d4564b;font-weight:800;font-size:19px;">待填值</span>，差额填<span style="color:#d4564b;font-weight:800;font-size:19px;">待填值</span>；规模填<span style="color:#3a9d6d;font-weight:800;font-size:19px;">待填值</span>，同比填<span style="color:#3a9d6d;font-weight:800;font-size:19px;">待填值</span>。</p>
 
   <!-- 手法④：段首彩色引导词（2–4字主题色加粗放大，带出整段） -->
   <p style="margin:0 0 20px;"><span style="color:#2d5f4f;font-weight:800;font-size:18px;">先说结论。</span>段首用两到四个字的彩色引导词开场，后面接正文。引导词可以是"先说结论""有意思的是""问题在于""说白了""可你猜怎么着"，让读者一眼抓住段落走向。</p>
@@ -121,7 +150,7 @@
   <p style="margin:0 0 20px;font-size:18px;color:#2d5f4f;font-weight:700;line-height:1.9;">这一句是全段最核心的判断，用主题色加粗放大单独成段，读者扫一眼就知道你要说什么。</p>
 
   <!-- 手法⑥：情绪/判断词着色（红=愤怒/警示 橙=惋惜 蓝=冷静分析） -->
-  <p style="margin:0 0 20px;">这事儿说起来让人<span style="color:#d4564b;font-weight:700;">愤怒</span>，更多的是<span style="color:#d9832e;font-weight:700;">无奈</span>。但冷静下来看，<span style="color:#3b7dd8;font-weight:700;">真正的问题</span>不在价格，而在整条链条的利益分配。</p>
+  <p style="margin:0 0 20px;">情绪与判断词示意：<span style="color:#d4564b;font-weight:700;">警示</span>须有事实依据，<span style="color:#d9832e;font-weight:700;">遗憾</span>应克制表达；<span style="color:#3b7dd8;font-weight:700;">分析判断</span>须由材料支持，不预设结论。</p>
 
   <!-- 组件4：小节标题（小色块+文字） -->
   <h3 style="margin:26px 0 12px;font-size:18px;line-height:1.5;font-weight:700;color:#1a1a1a;">
@@ -165,49 +194,49 @@
   <!-- 组件7：金句/引用卡片                                           -->
   <!-- ============================================================ -->
   <section style="margin:22px 0;padding:20px 22px;background:#ffffff;border-radius:10px;border-left:4px solid #c9b879;">
-    <p style="margin:0;font-size:17px;line-height:1.9;color:#5a5a5a;font-style:italic;">"这里放一段直接引语或值得反复读的金句。要像人说的话，不要书面化。"</p>
-    <p style="margin:10px 0 0;font-size:13px;color:#a8a8a8;">—— 说话人身份</p>
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#5a5a5a;font-style:italic;">【待填：已核验的逐字原话】无法核对原文时，改用转述并去掉引号。</p>
+    <p style="margin:10px 0 0;font-size:13px;color:#a8a8a8;">—— 【待填：真实身份及原始出处】</p>
   </section>
 
   <!-- ============================================================ -->
   <!-- 组件8：对话气泡（比金句卡更轻，适合日常对话/评论区原话）        -->
   <!-- ============================================================ -->
   <section style="margin:22px 0;padding:16px 20px;background:#ffffff;border-radius:2px 12px 12px 12px;border-left:3px solid #2d5f4f;">
-    <p style="margin:0;font-size:16px;line-height:1.85;color:#3f3f3f;">"他跟我说，干这行五年，头一回觉得手里的钱这么不经花。"</p>
-    <p style="margin:8px 0 0;font-size:13px;color:#9a9a9a;text-align:right;">—— 一位县城店主</p>
+    <p style="margin:0;font-size:16px;line-height:1.85;color:#3f3f3f;">【待填：有记录的真实原话】无法确认逐字内容时用转述，不补写采访或对话。</p>
+    <p style="margin:8px 0 0;font-size:13px;color:#9a9a9a;text-align:right;">—— 【待填：真实身份及可追溯出处】</p>
   </section>
 
   <!-- ============================================================ -->
   <!-- 组件9：人物卡片（介绍关键人物时用，米色描边）                   -->
   <!-- ============================================================ -->
   <section style="margin:22px 0;padding:18px 20px;background:#ffffff;border-radius:12px;border:1px solid #ece3cc;">
-    <p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#8a6d2b;">人物 · 张某某</p>
-    <p style="margin:0;font-size:15px;color:#555;line-height:1.85;">38岁，河南南阳人，在县城开了六年咖啡店。经历过最贵的房租和最便宜的咖啡豆，见证了这条街从三家店变成十七家店。</p>
+    <p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#8a6d2b;">人物 · 【待填真实姓名】</p>
+    <p style="margin:0;font-size:15px;color:#555;line-height:1.85;">【待填：可核验的身份与经历】年龄、籍贯、职业及经历须有真实材料；无依据不写，使用化名须明确说明。</p>
   </section>
 
   <!-- ============================================================ -->
   <!-- 组件9b：Q&A 问答块（蓝Q绿A，适合写读者关心的问题与回答）        -->
   <!-- ============================================================ -->
   <section style="margin:22px 0;padding:18px 20px;background:#ffffff;border-radius:12px;">
-    <p style="margin:0 0 10px;font-size:16px;line-height:1.85;color:#3a3a3a;"><span style="display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;background:#3b7dd8;color:#ffffff;border-radius:6px;font-size:14px;font-weight:700;margin-right:10px;">Q</span>一杯咖啡卖38块，到底贵在哪？</p>
-    <p style="margin:0;font-size:16px;line-height:1.85;color:#3a3a3a;"><span style="display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;background:#3a9d6d;color:#ffffff;border-radius:6px;font-size:14px;font-weight:700;margin-right:10px;">A</span>豆子其实没涨多少，涨的是房租、加盟费和平台抽成。这三样加起来，占了一杯咖啡成本的六成以上。</p>
+    <p style="margin:0 0 10px;font-size:16px;line-height:1.85;color:#3a3a3a;"><span style="display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;background:#3b7dd8;color:#ffffff;border-radius:6px;font-size:14px;font-weight:700;margin-right:10px;">Q</span>【待填：读者关心的真实问题】</p>
+    <p style="margin:0;font-size:16px;line-height:1.85;color:#3a3a3a;"><span style="display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;background:#3a9d6d;color:#ffffff;border-radius:6px;font-size:14px;font-weight:700;margin-right:10px;">A</span>【待填：有材料支持的回答】数据与因果须核验；转述须忠实原意，不能包装成亲访原话。</p>
   </section>
 
   <!-- ============================================================ -->
   <!-- 组件9c：红绿对比行（▲支持/▼反对，适合摆对立观点）              -->
   <!-- ============================================================ -->
-  <p style="margin:14px 0 10px;font-size:16px;font-weight:700;color:#1a1a1a;">两边的说法：</p>
+  <p style="margin:14px 0 10px;font-size:16px;font-weight:700;color:#1a1a1a;">【待填真实观点对照】</p>
   <p style="margin:0 0 10px;padding:12px 16px;background:#ffffff;border-radius:8px;font-size:15px;line-height:1.85;color:#3a3a3a;border-left:3px solid #3a9d6d;">
-    <span style="color:#3a9d6d;font-weight:800;margin-right:6px;">▲ 支持方</span>价格战让咖啡从小众饮品变成日常，3.2亿用户就是证明。
+    <span style="color:#3a9d6d;font-weight:800;margin-right:6px;">▲ 支持方</span>【待填：真实支持观点】核验身份与出处；不能逐字核对时用转述，不虚构发言人。
   </p>
   <p style="margin:0 0 20px;padding:12px 16px;background:#ffffff;border-radius:8px;font-size:15px;line-height:1.85;color:#3a3a3a;border-left:3px solid #d4564b;">
-    <span style="color:#d4564b;font-weight:800;margin-right:6px;">▼ 反对方</span>9.9元逼死的是独立小店，最后整条街只剩连锁品牌，消费者没得选。
+    <span style="color:#d4564b;font-weight:800;margin-right:6px;">▼ 反对方</span>【待填：真实反对观点】保留必要语境，不把推测写成事实，不补造引语。
   </p>
 
   <!-- ============================================================ -->
   <!-- 组件9d：浅色旁注小段（小字+浅色底，补充题外话/背景/注释）       -->
   <!-- ============================================================ -->
-  <p style="margin:18px 0;padding:12px 16px;background:#f3efe6;border-radius:8px;font-size:14px;color:#8a7a5a;line-height:1.8;">旁注：这里补充一句题外话或背景说明，用小字浅色底，和正文区分开。比如"南阳下辖10个县，其中6个县在2024年开出了第一家连锁咖啡店。"</p>
+  <p style="margin:18px 0;padding:12px 16px;background:#f3efe6;border-radius:8px;font-size:14px;color:#8a7a5a;line-height:1.8;">旁注：【待填可核验的背景材料】地名、年份、数量与经历须有出处；无依据不填写。</p>
 
   <!-- ============================================================ -->
   <!-- 组件10：三列多彩数据卡片（蓝/绿/橙，用 table 保证微信兼容）     -->
@@ -216,16 +245,16 @@
   <table style="width:100%;border-collapse:separate;border-spacing:8px;margin:24px -8px;">
     <tr>
       <td style="width:33.33%;background:#e8f1fc;border-radius:10px;padding:16px 8px;text-align:center;vertical-align:middle;">
-        <p style="margin:0;font-size:26px;font-weight:800;color:#3b7dd8;line-height:1.2;">38<span style="font-size:16px;">块</span></p>
-        <p style="margin:6px 0 0;font-size:12px;color:#8a8a8a;line-height:1.4;">单价</p>
+        <p style="margin:0;font-size:26px;font-weight:800;color:#3b7dd8;line-height:1.2;">待填<span style="font-size:16px;">值</span></p>
+        <p style="margin:6px 0 0;font-size:12px;color:#8a8a8a;line-height:1.4;">单价·待核</p>
       </td>
       <td style="width:33.33%;background:#e8f6ee;border-radius:10px;padding:16px 8px;text-align:center;vertical-align:middle;">
-        <p style="margin:0;font-size:26px;font-weight:800;color:#3a9d6d;line-height:1.2;">3.2<span style="font-size:16px;">亿</span></p>
-        <p style="margin:6px 0 0;font-size:12px;color:#8a8a8a;line-height:1.4;">用户规模</p>
+        <p style="margin:0;font-size:26px;font-weight:800;color:#3a9d6d;line-height:1.2;">待填<span style="font-size:16px;">值</span></p>
+        <p style="margin:6px 0 0;font-size:12px;color:#8a8a8a;line-height:1.4;">规模·待核</p>
       </td>
       <td style="width:33.33%;background:#fdf1e4;border-radius:10px;padding:16px 8px;text-align:center;vertical-align:middle;">
-        <p style="margin:0;font-size:26px;font-weight:800;color:#d9832e;line-height:1.2;">+67<span style="font-size:16px;">%</span></p>
-        <p style="margin:6px 0 0;font-size:12px;color:#8a8a8a;line-height:1.4;">同比增长</p>
+        <p style="margin:0;font-size:26px;font-weight:800;color:#d9832e;line-height:1.2;">待填<span style="font-size:16px;">%</span></p>
+        <p style="margin:6px 0 0;font-size:12px;color:#8a8a8a;line-height:1.4;">同比·待核</p>
       </td>
     </tr>
   </table>
@@ -234,33 +263,33 @@
   <!-- 组件11：单数据大卡（深色渐变底，放最震撼的一个数字）            -->
   <!-- ============================================================ -->
   <section style="margin:24px 0;padding:26px 22px;background-color:#2d5f4f;background-image:linear-gradient(135deg,#2d5f4f,#1e4236);border-radius:12px;text-align:center;">
-    <p style="margin:0;font-size:42px;font-weight:800;color:#ffffff;line-height:1.2;">92<span style="font-size:22px;">%</span></p>
-    <p style="margin:10px 0 0;font-size:14px;color:rgba(255,255,255,0.8);line-height:1.7;">的县城咖啡店活不过第一年——这个数字比我预想的高得多</p>
+    <p style="margin:0;font-size:42px;font-weight:800;color:#ffffff;line-height:1.2;">待填<span style="font-size:22px;">%</span></p>
+    <p style="margin:10px 0 0;font-size:14px;color:rgba(255,255,255,0.8);line-height:1.7;">【数据待核】填入有来源、时间与统计口径的真实比例，不套用示例结论。</p>
   </section>
 
   <!-- ============================================================ -->
   <!-- 组件12：时间线（纵向，手机友好，无 position）                   -->
   <!-- ============================================================ -->
   <section style="margin:24px 0;padding:24px 22px;background:#ffffff;border-radius:12px;">
-    <p style="margin:0 0 18px;font-size:16px;font-weight:700;color:#1a1a1a;text-align:center;">事件时间线</p>
+    <p style="margin:0 0 18px;font-size:16px;font-weight:700;color:#1a1a1a;text-align:center;">【待填真实事件时间线】</p>
     <section style="padding-left:22px;border-left:2px solid #e2e2e2;">
       <section style="margin-bottom:18px;">
         <p style="margin:0 0 0 -27px;padding:0;font-size:0;line-height:1;">
-          <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#3b7dd8;vertical-align:middle;"></span><span style="display:inline-block;margin-left:10px;font-size:15px;font-weight:700;color:#3b7dd8;vertical-align:middle;">2015年</span>
+          <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#3b7dd8;vertical-align:middle;"></span><span style="display:inline-block;margin-left:10px;font-size:15px;font-weight:700;color:#3b7dd8;vertical-align:middle;">日期一待填</span>
         </p>
-        <p style="margin:6px 0 0 0;font-size:15px;color:#3f3f3f;line-height:1.8;">行业萌芽，第一批玩家带着不同的想法入场，一切都还很粗糙。</p>
+        <p style="margin:6px 0 0 0;font-size:15px;color:#3f3f3f;line-height:1.8;">【节点一待核】填入有出处的真实事件，不补造行业史。</p>
       </section>
       <section style="margin-bottom:18px;">
         <p style="margin:0 0 0 -27px;padding:0;font-size:0;line-height:1;">
-          <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#d9832e;vertical-align:middle;"></span><span style="display:inline-block;margin-left:10px;font-size:15px;font-weight:700;color:#d9832e;vertical-align:middle;">2019年</span>
+          <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#d9832e;vertical-align:middle;"></span><span style="display:inline-block;margin-left:10px;font-size:15px;font-weight:700;color:#d9832e;vertical-align:middle;">日期二待填</span>
         </p>
-        <p style="margin:6px 0 0 0;font-size:15px;color:#3f3f3f;line-height:1.8;">资本涌入，赛道骤然升温，价格战和补贴战同时打响。</p>
+        <p style="margin:6px 0 0 0;font-size:15px;color:#3f3f3f;line-height:1.8;">【节点二待核】核对时间、主体与行为，不补写未经证实的变化。</p>
       </section>
       <section style="margin-bottom:0;">
         <p style="margin:0 0 0 -27px;padding:0;font-size:0;line-height:1;">
-          <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#d4564b;vertical-align:middle;"></span><span style="display:inline-block;margin-left:10px;font-size:15px;font-weight:700;color:#d4564b;vertical-align:middle;">2024年</span>
+          <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#d4564b;vertical-align:middle;"></span><span style="display:inline-block;margin-left:10px;font-size:15px;font-weight:700;color:#d4564b;vertical-align:middle;">日期三待填</span>
         </p>
-        <p style="margin:6px 0 0 0;font-size:15px;color:#3f3f3f;line-height:1.8;">潮水退去，活下来的人开始重新算账，故事换了一种讲法。</p>
+        <p style="margin:6px 0 0 0;font-size:15px;color:#3f3f3f;line-height:1.8;">【节点三待核】只写材料支持的进展，区分事实与判断。</p>
       </section>
     </section>
   </section>
@@ -272,12 +301,12 @@
   <table style="width:100%;border-collapse:separate;border-spacing:8px;margin:24px -8px;">
     <tr>
       <td style="width:50%;background:#e8f1fc;border-radius:10px;padding:16px 14px;vertical-align:top;">
-        <p style="margin:0 0 10px;font-size:15px;font-weight:700;color:#3b7dd8;text-align:center;">2019年以前</p>
-        <p style="margin:0;font-size:14px;color:#444;line-height:1.8;">一条街上两三家店，各做各的生意，客单价稳在三十以上。</p>
+        <p style="margin:0 0 10px;font-size:15px;font-weight:700;color:#3b7dd8;text-align:center;">对比前·待核</p>
+        <p style="margin:0;font-size:14px;color:#444;line-height:1.8;">【待填可核验的此前状态】注明时间、对象与口径，不编造数量或场景。</p>
       </td>
       <td style="width:50%;background:#fdecea;border-radius:10px;padding:16px 14px;vertical-align:top;">
-        <p style="margin:0 0 10px;font-size:15px;font-weight:700;color:#d4564b;text-align:center;">2024年以后</p>
-        <p style="margin:0;font-size:14px;color:#444;line-height:1.8;">十七家店挤在五百米内，9.9元的招牌灯箱从街头亮到街尾。</p>
+        <p style="margin:0 0 10px;font-size:15px;font-weight:700;color:#d4564b;text-align:center;">对比后·待核</p>
+        <p style="margin:0;font-size:14px;color:#444;line-height:1.8;">【待填可核验的此后状态】与左栏口径一致，无材料支持的变化不写。</p>
       </td>
     </tr>
   </table>
@@ -325,26 +354,28 @@
   <!-- ============================================================ -->
   <p style="margin:20px 0 6px;font-size:15px;font-weight:700;color:#1a1a1a;">这一现象的几个关键词：</p>
   <p style="margin:0 0 20px;font-size:0;line-height:2.4;">
-    <span style="display:inline-block;padding:5px 16px;margin:0 8px 8px 0;background:#eef4f1;color:#2d5f4f;border-radius:20px;font-size:13px;font-weight:500;">价格战</span>
-    <span style="display:inline-block;padding:5px 16px;margin:0 8px 8px 0;background:#e8f1fc;color:#3b7dd8;border-radius:20px;font-size:13px;font-weight:500;">下沉市场</span>
-    <span style="display:inline-block;padding:5px 16px;margin:0 8px 8px 0;background:#e8f6ee;color:#3a9d6d;border-radius:20px;font-size:13px;font-weight:500;">同质化</span>
-    <span style="display:inline-block;padding:5px 16px;margin:0 8px 8px 0;background:#fdf1e4;color:#d9832e;border-radius:20px;font-size:13px;font-weight:500;">加盟陷阱</span>
-    <span style="display:inline-block;padding:5px 16px;margin:0 8px 8px 0;background:#f2edfb;color:#7c5cbf;border-radius:20px;font-size:13px;font-weight:500;">消费降级</span>
-    <span style="display:inline-block;padding:5px 16px;margin:0 8px 8px 0;background:#fdecea;color:#d4564b;border-radius:20px;font-size:13px;font-weight:500;">闭店潮</span>
+    <span style="display:inline-block;padding:5px 16px;margin:0 8px 8px 0;background:#eef4f1;color:#2d5f4f;border-radius:20px;font-size:13px;font-weight:500;">关键词一</span>
+    <span style="display:inline-block;padding:5px 16px;margin:0 8px 8px 0;background:#e8f1fc;color:#3b7dd8;border-radius:20px;font-size:13px;font-weight:500;">关键词二</span>
+    <span style="display:inline-block;padding:5px 16px;margin:0 8px 8px 0;background:#e8f6ee;color:#3a9d6d;border-radius:20px;font-size:13px;font-weight:500;">关键词三</span>
+    <span style="display:inline-block;padding:5px 16px;margin:0 8px 8px 0;background:#fdf1e4;color:#d9832e;border-radius:20px;font-size:13px;font-weight:500;">关键词四</span>
+    <span style="display:inline-block;padding:5px 16px;margin:0 8px 8px 0;background:#f2edfb;color:#7c5cbf;border-radius:20px;font-size:13px;font-weight:500;">关键词五</span>
+    <span style="display:inline-block;padding:5px 16px;margin:0 8px 8px 0;background:#fdecea;color:#d4564b;border-radius:20px;font-size:13px;font-weight:500;">关键词六</span>
   </p>
 
   <!-- ========== 组件17a：配图（标准样式，间距收紧） ========== -->
+  <!-- 内部配图记录：插入锚点=【紧邻正文原句待填】；相邻论点=【待填】；画面可见证据=【待核验】；匹配后才保留此图。 -->
   <section style="margin:18px 0;">
     <img src="https://example.com/figure-01.jpg" alt="配图说明" style="width:100%;display:block;border-radius:10px;" />
-    <p style="margin:8px 0 0;font-size:13px;color:#a8a8a8;line-height:1.6;text-align:center;">图注：图注是正文的延伸，不是"图为某某"的说明</p>
+    <p style="margin:8px 0 0;font-size:13px;color:#a8a8a8;line-height:1.6;text-align:center;">【待填：画面中的具体内容，以及它对紧邻正文论点的支持】</p>
   </section>
 
-  <p style="margin:0 0 20px;">配图之后继续正文。每250–400字一张图，节奏靠"故事—分析—故事"交替。</p>
+  <p style="margin:0 0 20px;">配图之后继续正文。有相关图时，可参考250–400字的节奏；图文不贴合就换图或删图。故事可用于开篇或穿插说明具体问题；全文以问题、判断与解释推进，避免整篇围绕同一个故事展开，不强制故事与分析交替。</p>
 
   <!-- ========== 组件17b：配图（色条图注样式，杂志感更强） ========== -->
+  <!-- 内部配图记录：插入锚点=【紧邻正文原句待填】；相邻论点=【待填】；画面可见证据=【待核验】；匹配后才保留此图。 -->
   <section style="margin:18px 0;">
     <img src="https://example.com/figure-02.jpg" alt="配图说明" style="width:100%;display:block;border-radius:10px 10px 0 0;" />
-    <p style="margin:0;padding:10px 16px;background-color:#2d5f4f;color:#ffffff;font-size:13px;line-height:1.6;border-radius:0 0 10px 10px;">色条图注：这种样式让图片和图注融为一体，适合需要强调的配图</p>
+    <p style="margin:0;padding:10px 16px;background-color:#2d5f4f;color:#ffffff;font-size:13px;line-height:1.6;border-radius:0 0 10px 10px;">【待填：图中可见的关键细节，以及它解释的相邻论点】</p>
   </section>
 
   <!-- ========== 组件18a：分隔符（三色圆点） ========== -->
@@ -359,7 +390,7 @@
     <h2 style="margin:0;font-size:21px;line-height:1.5;font-weight:800;color:#1a1a1a;">三、下一个章节</h2>
   </section>
 
-  <p style="margin:0 0 20px;">重复使用模板内的组件，不要引入新的样式写法，保持全文视觉统一。连续纯文字不超过3段，就插一个组件或配图。</p>
+  <p style="margin:0 0 20px;">重复使用模板内的组件，不要引入新的样式写法，保持全文视觉统一。按内容需要选用组件或配图，不设段落数量或组件种类配额。</p>
 
   <!-- ========== 组件18b：分隔符（短线，更克制） ========== -->
   <p style="margin:28px 0;text-align:center;font-size:0;">
@@ -369,11 +400,11 @@
 <!-- ========== 文末署名区 ========== -->
   <section style="margin:32px 0 0;padding:24px 0 0;border-top:1px solid #eeeeee;">
     <section style="margin-bottom:12px;font-size:0;">
-      <!-- 头像：发布前替换为真实头像图片URL；没有头像可删掉整个 img 标签 -->
+      <!-- 头像：生成最终HTML前取得并核验真实头像的官方正文图片URL；没有合格头像就删掉整个 img 标签。内部配图记录：插入锚点=文末作者简介前；相邻论点=作者真实身份；画面可见证据=【头像与身份对应关系待核验】。 -->
       <img src="https://example.com/avatar.jpg" alt="竹心一言" style="width:46px;height:46px;border-radius:50%;vertical-align:middle;" />
       <span style="margin-left:12px;font-size:17px;font-weight:700;color:#1a1a1a;vertical-align:middle;">竹心一言</span>
     </section>
-    <p style="margin:0 0 6px;font-size:14px;color:#8a8a8a;line-height:1.7;">写一点作者简介，比如关注的领域、更新频率。</p>
+    <p style="margin:0 0 6px;font-size:14px;color:#8a8a8a;line-height:1.7;">【作者简介待填】只写本人真实材料支持的领域与经历，不补造履历。</p>
     <p style="margin:18px 0 0;font-size:14px;color:#b0b0b0;line-height:1.7;">— 全文完 · 感谢阅读 —</p>
   </section>
 

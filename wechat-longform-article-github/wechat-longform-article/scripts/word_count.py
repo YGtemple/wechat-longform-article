@@ -2,9 +2,12 @@
 """
 微信公众号长文字数统计。
 统计 HTML 文件正文（去除标签、注释、script/style）的"字数"：
-  中文字符数 + 英文单词数（与 Word/WPS 中文字数统计口径一致）。
+  中文字符数 + 英文单词数 + 数字串数（沿用本脚本统计口径）。
+这是输入HTML去标签后的计数，不会自动识别图注/来源等语义；
+净正文验收请另用只含论证正文的内部计数HTML，排除标题、署名、图注、来源、许可和工具说明，禁止凑数。
+保留 strip_html / count_words API 及原有输出字段。
 用法：
-  python3 word_count.py <article.html> [--min 20000] [--max 45000]
+  python3 word_count.py <article.html> [--min 2000] [--max 30000]
 退出码：0 = 达标；1 = 不达标；2 = 文件读取错误。
 """
 import re
@@ -46,8 +49,8 @@ def count_words(text: str):
 def main():
     ap = argparse.ArgumentParser(description="微信公众号长文字数统计")
     ap.add_argument("html_file", help="HTML 文件路径")
-    ap.add_argument("--min", type=int, default=20000, help="字数下限（默认20000）")
-    ap.add_argument("--max", type=int, default=45000, help="字数上限（默认45000）")
+    ap.add_argument("--min", type=int, default=2000, help="字数下限（默认2000）")
+    ap.add_argument("--max", type=int, default=30000, help="字数上限（默认30000）")
     args = ap.parse_args()
 
     try:

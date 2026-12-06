@@ -1,3 +1,46 @@
+<!--
+  单 HTML 图文交付约定（仅模板维护说明，不参与正文显示）
+  ===================================================================
+  本文件是组件预览模板；现有文字、数据、人物、引语和图片均为待核实示例，
+  不能当作已核实文章或微信发布成功的证据。保留本模板自己的 DOM、内联样式、
+  语义色彩及布局；组件按内容需要取舍，不套用另一版本的版式。
+
+  交付与授权前置：
+  1. 默认只交付一个最终单 HTML，不默认另交独立封面、Markdown、ZIP 或素材包。
+     成文开工先确认已授权的微信官方正文图片 uploadimg 接口或目标编辑器上传/
+     转存链路；缺少授权应提前说明，并将相关验证标为 pending，不能先承诺成功。
+  2. 每张采用的图片先经授权链路取得 mmbiz.qpic.cn 正文图片 URL，不能依赖
+     Cookie、token、签名短链或会过期的临时地址。官方 HTTP/HTTPS 按实际返回
+     与实测结果使用，不未经验证就改协议，不将临时素材下载地址当正文地址。
+  3. 下载真实图片字节并完整解码，核实宽、高均大于 1，确认画面对应相邻论点；
+     内部逐图记录 SHA-256、来源、来源许可/授权，以及生成参数（如有）。本地
+     能显示、HTTP 200、扩展名或模拟 contenteditable 均不能证明微信接收成功。
+  4. 最终文章禁止 data:、file:、blob:、相对路径、临时链接、未验证外站热链；
+     也不得写入密钥或 access_token。本模板 example.com 图片只保留槽位，
+     成文前须逐一换成完成上述核验的官方 URL，或删除未取得合格图片的槽位。
+  5. 用浏览器打开最终 HTML，原生 Ctrl+A、Ctrl+C，将正文粘贴到目标公众号，
+     保存草稿、关闭并重新打开；桌面与实体手机逐图核对数量、画面、顺序、
+     无失败占位，并核验正文排版。只有本次终稿完成这些实际操作，才可称为
+     “可直接发布”；未实测均为 pending，不承诺永久不丢图，不将逐图重新上传
+     或 ZIP 当作默认补救。本次模板维护仅有离线检查，无文章微信实测。
+
+  篇幅与配图：
+  6. 默认净正文 2000–30000 字，用户明确指定优先；以主题和论证充分为准，
+     不取中点、不凑字数。不设固定图数、AI 最低数、每章图数、章节数或组件配额。
+     真实图片在适用且有图时原则上 ≥3/4，但不为比例凑图；AI 图可为 0。
+     250–400 字仅在贴合内容时作为配图节奏参考，不能据此硬插图。
+  7. 每图在内部记录稳定锚点、相邻论点、可见证据及支撑关系；不贴合论点的
+     图片应换图或删除，不为贴图移动论证。GitHub 阅读用于理解项目和作者
+     判断，不是项目截图清单。占位图注按最终核验画面改写，不将示例当事实。
+  8. 公开图注只解释画面内容及其与相邻论点的联系，不出现 AICost、GPT-image-2、
+     “AI生成”“某模型平台生成”“不代表真人实验或使用效果”“示意图仅供参考”
+     等工具标签、同类改写或免责声明；来源、生成参数、哈希和授权内部留档。
+     必要法律公开署名独立、最小呈现；若与正文规范不兼容则换图，不伪装真人现场。
+  9. 标题下信息行只保留作者竹心一言，不显示日期、时间或字数；正文事件日期
+     可以保留。交付说明仅放 HTML 注释，不添加可选说明文字、toolbar、复制按钮
+     或 JS；保留每段已有语义色彩及无冲突组件，不自行重设配色或版式。
+  ===================================================================
+-->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -11,9 +54,9 @@
   ===================================================================
   规则：
   1. 全部样式内联，禁止 <style>/class/id/JS/外链CSS/position/浮动；
-  2. 复制 <body> 内从「正文容器」开始到文末的全部内容，粘贴到公众号后台；
-  3. 图片 src 必须是公网可访问 URL；网络搜图发布前在公众号后台重新上传；
-  4. 默认主色为竹青 #2d5f4f。换主题色不要手动改，运行：
+  2. 最终 HTML 打开后原生 Ctrl+A/C 复制到目标公众号，保存重开及逐图实测见首注释；
+  3. 图片槽位成文前换为已验证官方正文 URL 或删除；授权、解码与微信核验见首注释；
+  4. 默认主色为竹青 #2d5f4f，保留现有视觉；仅用户明确要求换主题时运行：
        python3 scripts/apply_theme.py article.html <主题名>
      可选主题：bamboo(竹青,默认) tech-blue(科技蓝) warm-orange(暖橙)
      forest(森林绿) elegant-purple(典雅紫) china-red(中国红)
@@ -48,7 +91,7 @@
      18. 分隔符（圆点三色/短线两种）
      19. 作者署名区
   7. 蓝/绿/橙/红/紫五色为功能标签色，不随主题变化。
-  8. 图片间距已收紧（margin 18px），每800–1800字一张图，保持视觉密度。
+  8. 图片间距保留 margin 18px；配图贴合对应论点，不设固定张数或每章配额。
   9. 【重要】正文禁止整段纯黑字：每段至少用一处内联色彩（彩色加粗/
      多色荧光笔/数字强调/段首引导词/核心句强调/情绪词着色），让读者
      每隔一两行就能看到一个"颜色落点"，避免密密麻麻黑字的阅读疲劳。
@@ -65,16 +108,16 @@
     </p>
     <h1 style="margin:0 0 14px;font-size:26px;line-height:1.45;font-weight:800;color:#1a1a1a;letter-spacing:0.5px;">在这里写文章主标题，可两行以内</h1>
     <p style="margin:0 0 16px;font-size:14px;color:#9a9a9a;line-height:1.6;">
-      竹心一言<span style="margin:0 8px;color:#ddd;">|</span><span>2026年X月X日</span><span style="margin:0 8px;color:#ddd;">|</span>全文约XXXX字
+      竹心一言
     </p>
     <p style="margin:0;padding:14px 18px;background:#ffffff;border-radius:10px;font-size:15px;color:#6a6a6a;line-height:1.8;border-left:4px solid #c9b879;">在这里写一句导语或核心提要，交代这篇文章要回答的问题，也可以是最打动人的那句话。</p>
   </section>
 
   <!-- ========== 封面图 ========== -->
-  <!-- 制作要求：自然、可信、贴题，适度吸引，避免明显AI质感或夸张营销效果；除HTML外单独交付封面图片文件，不计入正文配图数量。 -->
+  <!-- 文内首图示例：自然、可信、贴题；默认不另交独立封面。成文前替换为已核验官方 URL 或删除本槽位，图注按实际画面改写。 -->
   <section style="margin:0 0 22px;">
     <img src="https://example.com/cover.jpg" alt="封面图" style="width:100%;display:block;border-radius:12px;" />
-    <p style="margin:8px 0 0;font-size:13px;color:#a8a8a8;line-height:1.6;text-align:center;">封面图注：一句话补充信息或表达态度</p>
+    <p style="margin:8px 0 0;font-size:13px;color:#a8a8a8;line-height:1.6;text-align:center;">门店招牌在同一路段密集出现，呼应开篇讨论的竞争加剧。</p>
   </section>
 
   <!-- ========== 开篇正文 ========== -->
@@ -199,7 +242,7 @@
   <p style="margin:18px 0;padding:12px 16px;background:#f3efe6;border-radius:8px;font-size:14px;color:#8a7a5a;line-height:1.8;">旁注：这里补充一句题外话或背景说明，用小字浅色底，和正文区分开。比如"南阳下辖10个县，其中6个县在2024年开出了第一家连锁咖啡店。"</p>
 
   <!-- ============================================================ -->
-  <!-- 组件10：三列多彩数据卡片（蓝/绿/橙，用 table 保证微信兼容）     -->
+  <!-- 组件10：三列多彩数据卡片（蓝/绿/橙，用 table 排列，微信呈现待实测） -->
   <!-- ============================================================ -->
   <table style="width:100%;border-collapse:separate;border-spacing:8px;margin:24px -8px;">
     <tr>
@@ -289,7 +332,7 @@
       <p style="margin:0;font-size:16px;font-weight:700;color:#1a1a1a;line-height:1.6;">
         <span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;background:#d9832e;color:#ffffff;border-radius:50%;font-size:14px;margin-right:10px;">3</span>第三步做什么
       </p>
-      <p style="margin:8px 0 0 0;padding-left:36px;font-size:15px;color:#555;line-height:1.8;">步骤控制在3–5步，太多就不是"步骤"而是"列表"了。</p>
+      <p style="margin:8px 0 0 0;padding-left:36px;font-size:15px;color:#555;line-height:1.8;">步骤按实际流程取舍，每一步都说明动作与要点，避免重复。</p>
     </section>
   </section>
 
@@ -323,15 +366,15 @@
   <!-- ========== 组件17a：配图（标准样式，间距收紧） ========== -->
   <section style="margin:18px 0;">
     <img src="https://example.com/figure-01.jpg" alt="配图说明" style="width:100%;display:block;border-radius:10px;" />
-    <p style="margin:8px 0 0;font-size:13px;color:#a8a8a8;line-height:1.6;text-align:center;">图注：图注是正文的延伸，不是"图为某某"的说明</p>
+    <p style="margin:8px 0 0;font-size:13px;color:#a8a8a8;line-height:1.6;text-align:center;">同一街段的多家咖啡店并排开业，呼应上文关于门店密度的分析。</p>
   </section>
 
-  <p style="margin:0 0 20px;">配图之后继续正文。每800–1800字一张图，节奏靠"故事—分析—故事"交替。</p>
+  <p style="margin:0 0 20px;">配图之后继续正文，解释画面中的可见证据怎样支撑相邻论点，让故事与分析自然衔接。</p>
 
   <!-- ========== 组件17b：配图（色条图注样式，杂志感更强） ========== -->
   <section style="margin:18px 0;">
     <img src="https://example.com/figure-02.jpg" alt="配图说明" style="width:100%;display:block;border-radius:10px 10px 0 0;" />
-    <p style="margin:0;padding:10px 16px;background-color:#2d5f4f;color:#ffffff;font-size:13px;line-height:1.6;border-radius:0 0 10px 10px;">色条图注：这种样式让图片和图注融为一体，适合需要强调的配图</p>
+    <p style="margin:0;padding:10px 16px;background-color:#2d5f4f;color:#ffffff;font-size:13px;line-height:1.6;border-radius:0 0 10px 10px;">成本分项展示房租、加盟费与平台抽成，呼应下文对利润空间的讨论。</p>
   </section>
 
   <!-- ========== 组件18a：分隔符（三色圆点） ========== -->
@@ -346,7 +389,7 @@
     <h2 style="margin:0;font-size:21px;line-height:1.5;font-weight:800;color:#1a1a1a;">三、下一个章节</h2>
   </section>
 
-  <p style="margin:0 0 20px;">重复使用模板内的组件，不要引入新的样式写法，保持全文视觉统一。连续纯文字不超过3段，就插一个组件或配图。</p>
+  <p style="margin:0 0 20px;">重复使用模板内的组件，不要引入新的样式写法，保持全文视觉统一。按论证需要取舍，不设章节数量或组件配额。</p>
 
   <!-- ========== 组件18b：分隔符（短线，更克制） ========== -->
   <p style="margin:28px 0;text-align:center;font-size:0;">
@@ -356,7 +399,7 @@
 <!-- ========== 文末署名区 ========== -->
   <section style="margin:32px 0 0;padding:24px 0 0;border-top:1px solid #eeeeee;">
     <section style="margin-bottom:12px;font-size:0;">
-      <!-- 头像：发布前替换为真实头像图片URL；没有头像可删掉整个 img 标签 -->
+      <!-- 头像占位：成文前替换为已核验官方 URL；没有合格头像可删除此 img，核验规则见首注释。 -->
       <img src="https://example.com/avatar.jpg" alt="竹心一言" style="width:46px;height:46px;border-radius:50%;vertical-align:middle;" />
       <span style="margin-left:12px;font-size:17px;font-weight:700;color:#1a1a1a;vertical-align:middle;">竹心一言</span>
     </section>
