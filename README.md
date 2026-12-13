@@ -6,6 +6,8 @@
 
 # wechat-longform-article
 
+Original skill design: YGtemple
+
 > **Delivery first:** open the one final HTML in a browser, use **Ctrl+A → Ctrl+C**, paste into the target WeChat account's editor, and save a draft. This is the delivery goal; image persistence and layout must pass the real WeChat checks below.
 
 A pipeline for WeChat long reads — research to original article to formatted HTML.
